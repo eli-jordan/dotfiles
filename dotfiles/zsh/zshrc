@@ -1,3 +1,9 @@
+alias kctl="kubectl --certificate-authority /Library/Experian/Certificates/cacert.pem"
+
+export ZPLUG_HOME=/opt/homebrew/opt/zplug
+source $ZPLUG_HOME/init.zsh
+
+
 # Enable Powerlevel10k instant prompt. Should stay close to the top of ~/.zshrc.
 # Initialization code that may require console input (password prompts, [y/n]
 # confirmations, etc.) must go above this block; everything else may go below.
@@ -5,18 +11,19 @@ if [[ -r "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh" ]]
   source "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh"
 fi
 
-source "$HOME/.zplug/init.zsh"
+#OHMY_ZSH_HASH="1e11a3c"
+OHMY_ZSH_HASH="e0c6cb1"
 
-OHMY_ZSH_HASH="1e11a3c"
+zplug "plugins/git", from:oh-my-zsh, as:plugin, at:"$OHMY_ZSH_HASH"
 zplug "plugins/gitfast", from:oh-my-zsh, as:plugin, at:"$OHMY_ZSH_HASH"
 zplug "plugins/osx", from:oh-my-zsh, as:plugin, at:"$OHMY_ZSH_HASH"
 zplug "robbyrussell/oh-my-zsh", use:"lib/*.zsh", at:"$OHMY_ZSH_HASH"
 
-zplug "zsh-users/zsh-autosuggestions", as:plugin, at:"v0.5.0", defer:2
-zplug "zsh-users/zsh-syntax-highlighting", as:plugin, at:"a109ab5", defer:2
+zplug "zsh-users/zsh-autosuggestions", as:plugin, defer:2, at:"v0.5.0", 
+zplug "zsh-users/zsh-syntax-highlighting", as:plugin, defer:2, at:"a109ab5", 
 
 # Powerlevel10k configuration is in p10k.zsh
-zplug romkatv/powerlevel10k, as:theme, depth:1, at:"v1.14.3"
+zplug romkatv/powerlevel10k, as:theme, depth:1, at:"v1.16.1"
 
 zplug "wfxr/forgit", as:plugin, defer:1
 zplug "wfxr/formarks", as:plugin, defer:1
@@ -29,4 +36,9 @@ zplug "$DOTFILES_ZSH/fzf-kubectl", from:local, use:"__fzf-kubectl*", as:command
 zplug "$HOME", from:local, use:".secret-envs.sh"
 
 zplug load
+
+# To customize prompt, run `p10k configure` or edit ~/dotfiles/zsh/p10k.zsh.
+#[[ ! -f ~/dotfiles/zsh/p10k.zsh ]] || source ~/dotfiles/zsh/p10k.zsh
+
+source /Users/c72303a/.docker/init-zsh.sh || true # Added by Docker Desktop
 

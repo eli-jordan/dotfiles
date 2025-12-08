@@ -1,1 +1,1 @@
-export PATH="${HOMEBREW_PREFIX}/opt/openssl/bin:$PATH"
+./dotfiles/zsh/zshrc
