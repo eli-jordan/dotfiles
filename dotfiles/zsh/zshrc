@@ -1,3 +1,32 @@
+
+setup_path_and_env() {
+  export PATH="$HOME/Applications/Sublime Text.app/Contents/SharedSupport/bin:$PATH"
+  export PATH="$HOME/Applications/Visual Studio Code.app//Contents/Resources/app/bin:$PATH"
+  export PATH="$HOME/.opencode/bin:$PATH"
+  export PATH="$HOME/.local/bin/:$PATH"
+  export PATH="$HOME/google-cloud-sdk/bin:$PATH"
+  export PATH="$HOME/bin:$PATH"
+  export PATH="$HOME/Library/Application Support/Coursier/bin:$PATH"
+  export PATH="/opt/homebrew/bin:/opt/homebrew/sbin:$PATH"
+
+  export SSL_CERT_FILE=/Library/Experian/Certificates/cacert.pem
+  export USE_GKE_GCLOUD_AUTH_PLUGIN=True
+  export JAVA_HOME="/opt/homebrew/opt/openjdk/"
+  export TERM="xterm-256color"
+  export MANPAGER="sh -c 'col -bx | bat -l man -p'"
+  export KUBE_EDITOR="subl -w -n"
+  export NODE_EXTRA_CA_CERTS="$HOME/mcafee_web_gateway.pem"
+
+  #source $HOME/.docker/init-zsh.sh || true # Added by Docker Desktop
+
+}
+
+# If its a non-interactive terminal, don't load zplug, oh-my-zsh etc
+setup_path_and_env
+if [[ ! -t 1 ]]; then
+  return
+fi
+
 alias kctl="kubectl --certificate-authority /Library/Experian/Certificates/cacert.pem"
 
 export ZPLUG_HOME=/opt/homebrew/opt/zplug
@@ -40,5 +69,4 @@ zplug load
 # To customize prompt, run `p10k configure` or edit ~/dotfiles/zsh/p10k.zsh.
 #[[ ! -f ~/dotfiles/zsh/p10k.zsh ]] || source ~/dotfiles/zsh/p10k.zsh
 
-source /Users/c72303a/.docker/init-zsh.sh || true # Added by Docker Desktop
 

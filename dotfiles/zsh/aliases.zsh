@@ -1,7 +1,7 @@
 alias ll='ls -alh'
 alias k=kubectl
 alias kk=kube
-alias cat='bat --pager=never'
+#alias cat='bat --pager=never'
 alias dotfile="subl ~/dotfiles"
 
 fix_venv_certs() {
