@@ -10,15 +10,11 @@ homebrew_packages() {
 		exa
 		fzf
 		jq
-		kubectx
-		kubernetes-cli
 		sbt
 		scala
 		tree
 		zsh
 		zplug
-		vault
-		tldr
 	)
 
 	for p in ${packages[*]}; do
@@ -26,10 +22,9 @@ homebrew_packages() {
 	done
 }
 
+
 homebrew_casks() {
-	brew tap homebrew/cask-fonts   
-	brew install --cask font-meslo-nerd-font
-	# brew install --kask karabiner-elements
+	brew install --cask font-meslo-for-powerlevel10k
 }
 
 homebrew_postinstall() {
